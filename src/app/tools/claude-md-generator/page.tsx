@@ -215,7 +215,7 @@ their own file, referenced here, and loaded only when the task matches:
 
       {/* Header */}
       <div className="mb-12">
-        <h1 className="mb-4 text-4xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-5xl">
+        <h1 className="mb-4 font-display text-4xl font-semibold tracking-tight text-ink-900 dark:text-paper-50 sm:text-5xl">
           CLAUDE.md Generator
         </h1>
         <p className="text-xl text-gray-600 dark:text-gray-300">

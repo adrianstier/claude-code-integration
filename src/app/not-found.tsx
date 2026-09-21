@@ -39,7 +39,7 @@ export default function NotFound() {
       <div className="mx-auto max-w-2xl text-center">
         {/* 404 Visual */}
         <div className="mb-8">
-          <h1 className="bg-gradient-to-r from-primary-600 to-orange-500 bg-clip-text text-9xl font-bold text-transparent">
+          <h1 className="bg-gradient-to-r from-primary-600 to-orange-500 bg-clip-text font-display text-9xl font-semibold tracking-tight text-transparent">
             404
           </h1>
         </div>

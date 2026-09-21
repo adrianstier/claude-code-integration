@@ -3,6 +3,7 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import { Calendar, Clock, Tag, ArrowLeft } from 'lucide-react'
 import { MDXRemote } from 'next-mdx-remote/rsc'
+import { mdxOptions } from '@/lib/mdx-options'
 import { getBlogPost, getAllBlogPosts } from '@/lib/blog'
 import {
   siteConfig,
@@ -160,7 +161,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
         {/* Header */}
         <header className="mb-10">
-          <h1 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-4xl">
+          <h1 className="font-display text-3xl font-semibold tracking-tight text-ink-900 dark:text-paper-50 sm:text-4xl">
             {post.title}
           </h1>
 
@@ -201,7 +202,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         {/* Content */}
         <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm dark:border-gray-700/50 dark:bg-gray-800/50 sm:p-8">
           <div className="prose prose-lg max-w-none dark:prose-invert">
-            <MDXRemote source={post.content} components={components} />
+            <MDXRemote
+              source={post.content}
+              components={components}
+              options={mdxOptions}
+            />
           </div>
         </div>
 

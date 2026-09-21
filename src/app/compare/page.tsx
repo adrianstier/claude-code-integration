@@ -127,7 +127,7 @@ export default function ComparePage() {
             <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-100 dark:bg-primary-900/50">
               <GitCompare className="h-6 w-6 text-primary-700 dark:text-primary-400" />
             </div>
-            <h1 className="text-3xl font-bold text-ink-900 dark:text-paper-50">
+            <h1 className="font-display text-3xl font-semibold tracking-tight text-ink-900 dark:text-paper-50">
               Claude Code vs Cursor, Copilot &amp; Codex
             </h1>
           </div>

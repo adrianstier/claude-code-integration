@@ -199,7 +199,7 @@ export default function AuthorPage({ params }: PageProps) {
 
             {/* Info */}
             <div className="flex-1">
-              <h1 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-4xl">
+              <h1 className="font-display text-3xl font-semibold tracking-tight text-ink-900 dark:text-paper-50 sm:text-4xl">
                 {author.name}
               </h1>
               <p className="mt-1 text-lg font-medium text-primary-700 dark:text-primary-400">

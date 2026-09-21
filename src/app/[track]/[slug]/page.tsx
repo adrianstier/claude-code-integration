@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import { Metadata } from 'next'
 import { getContentBySlug, getAllContent } from '@/lib/mdx'
 import { MDXRemote } from 'next-mdx-remote/rsc'
+import { mdxOptions } from '@/lib/mdx-options'
 import Image from 'next/image'
 import CodeBlock from '@/components/CodeBlock'
 import Card from '@/components/Card'
@@ -330,7 +331,7 @@ export default async function ContentPage({ params }: PageProps) {
 
             {/* Article Header */}
             <header className="mb-10">
-              <h1 className="text-balance text-3xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-4xl lg:text-5xl">
+              <h1 className="text-balance font-display text-3xl font-semibold tracking-tight text-ink-900 dark:text-paper-50 sm:text-4xl lg:text-5xl">
                 {frontmatter.title}
               </h1>
 
@@ -367,11 +368,16 @@ export default async function ContentPage({ params }: PageProps) {
               </div>
             </header>
 
-            {/* Article Content */}
-            <div className="rounded-2xl border border-ink-100 bg-white p-6 shadow-sm dark:border-ink-800 dark:bg-ink-900 sm:p-8 lg:p-10">
-              <div className="prose prose-lg max-w-none dark:prose-invert">
-                <MDXRemote source={mdxContent} components={components} />
-              </div>
+            {/* Article Content — set on the page, not inside a card. Wrapping a
+                whole tutorial in one rounded panel added a frame around content
+                that is already the page's subject, and cost 40px of reading
+                width on small screens. */}
+            <div className="prose prose-lg max-w-[68ch] dark:prose-invert">
+              <MDXRemote
+                source={mdxContent}
+                components={components}
+                options={mdxOptions}
+              />
             </div>
 
             {/* Module Progress */}

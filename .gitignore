@@ -88,3 +88,7 @@ screenshots/
 # Local, machine-specific tool state
 .claude/settings.local.json
 .serena/
+
+# Playwright MCP screenshots and local run artifacts
+.playwright-mcp/
+test-results/

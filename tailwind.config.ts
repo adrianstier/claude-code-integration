@@ -11,9 +11,12 @@ const config: Config = {
   theme: {
     extend: {
       // Custom font families
+      // Two families, with a rule that means something on this subject:
+      // mono is the machine's voice (headings, commands, durations), sans is
+      // the human's (prose). A third display face carried no information.
       fontFamily: {
         sans: ['var(--font-plus-jakarta)', 'system-ui', 'sans-serif'],
-        display: ['var(--font-space-grotesk)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-jetbrains-mono)', 'ui-monospace', 'monospace'],
         mono: ['var(--font-jetbrains-mono)', 'ui-monospace', 'monospace'],
       },
       colors: {

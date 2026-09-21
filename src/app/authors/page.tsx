@@ -43,7 +43,7 @@ export default function AuthorsPage() {
         <div className="mb-4 inline-flex items-center justify-center rounded-full bg-primary-100 p-3 dark:bg-primary-900/50">
           <Users className="h-8 w-8 text-primary-700 dark:text-primary-400" />
         </div>
-        <h1 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-4xl">
+        <h1 className="font-display text-3xl font-semibold tracking-tight text-ink-900 dark:text-paper-50 sm:text-4xl">
           Authors & Contributors
         </h1>
         <p className="mt-4 text-lg text-gray-600 dark:text-gray-300">

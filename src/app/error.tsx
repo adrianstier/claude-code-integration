@@ -21,7 +21,7 @@ export default function Error({
         </div>
 
         {/* Message */}
-        <h1 className="mb-4 text-3xl font-bold text-ink-900 dark:text-white">
+        <h1 className="mb-4 font-display text-3xl font-semibold tracking-tight text-ink-900 dark:text-white">
           Something went wrong
         </h1>
         <p className="mx-auto mb-8 max-w-md text-ink-600 dark:text-ink-300">

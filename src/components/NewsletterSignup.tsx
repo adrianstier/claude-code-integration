@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Mail, CheckCircle2, Loader2, ArrowRight } from 'lucide-react'
+import { Mail, CheckCircle2, Loader2 } from 'lucide-react'
 import { trackNewsletterSignup } from '@/lib/analytics'
 
 interface NewsletterSignupProps {
@@ -117,22 +117,23 @@ export default function NewsletterSignup({
   if (variant === 'hero') {
     return (
       <div
-        className={`relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary-600 via-primary-500 to-orange-500 p-8 md:p-12 ${className}`}
+        className={`relative rounded-xl border border-ink-200 bg-paper-100 p-8 dark:border-ink-800 dark:bg-ink-900 md:p-10 ${className}`}
       >
-        <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-10" />
         <div className="relative">
-          <h3 className="text-2xl font-bold text-white md:text-3xl">
-            Stay Updated with Claude Code
+          <h3 className="font-display text-xl font-semibold tracking-tight text-ink-900 dark:text-paper-50 md:text-2xl">
+            Get new tutorials by email
           </h3>
-          <p className="mt-3 max-w-xl text-primary-100">
-            Get weekly tips, new tutorials, and Claude Code updates delivered to
-            your inbox. No spam, unsubscribe anytime.
+          <p className="mt-3 max-w-xl text-ink-600 dark:text-ink-300">
+            One message when something new goes up. No spam, and you can
+            unsubscribe from any email.
           </p>
 
           {status === 'success' ? (
-            <div className="mt-6 flex items-center gap-3 rounded-lg bg-white/20 p-4 backdrop-blur">
-              <CheckCircle2 className="h-6 w-6 text-white" />
-              <span className="font-medium text-white">{message}</span>
+            <div className="mt-6 flex items-center gap-3 rounded-lg border border-sage-300 bg-sage-50 p-4 dark:border-sage-700 dark:bg-sage-950/40">
+              <CheckCircle2 className="h-5 w-5 flex-shrink-0 text-sage-700 dark:text-sage-300" />
+              <span className="font-medium text-ink-900 dark:text-paper-50">
+                {message}
+              </span>
             </div>
           ) : (
             <form
@@ -143,14 +144,14 @@ export default function NewsletterSignup({
                 Email address
               </label>
               <div className="relative flex-1">
-                <Mail className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
+                <Mail className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-ink-400" />
                 <input
                   id="newsletter-email-hero"
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email"
-                  className="w-full rounded-lg border-0 bg-white py-3.5 pl-12 pr-4 text-gray-900 placeholder-gray-500 shadow-lg focus:outline-none focus:ring-2 focus:ring-white/50"
+                  className="w-full rounded-lg border border-ink-300 bg-white py-3.5 pl-12 pr-4 text-ink-900 placeholder-ink-500 focus:border-primary-600 focus:outline-none focus:ring-1 focus:ring-primary-600 dark:border-ink-600 dark:bg-ink-950 dark:text-paper-50 dark:placeholder-ink-400"
                   disabled={status === 'loading'}
                   aria-invalid={status === 'error'}
                   aria-describedby={
@@ -161,15 +162,12 @@ export default function NewsletterSignup({
               <button
                 type="submit"
                 disabled={status === 'loading'}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-gray-900 px-8 py-3.5 font-semibold text-white shadow-lg transition-all hover:scale-105 hover:bg-gray-800 disabled:opacity-50"
+                className="inline-flex items-center justify-center rounded-lg bg-primary-700 px-8 py-3.5 font-semibold text-white transition-colors hover:bg-primary-800 disabled:opacity-50"
               >
                 {status === 'loading' ? (
                   <Loader2 className="h-5 w-5 animate-spin" />
                 ) : (
-                  <>
-                    Subscribe
-                    <ArrowRight className="h-5 w-5" />
-                  </>
+                  'Subscribe'
                 )}
               </button>
             </form>
@@ -178,15 +176,11 @@ export default function NewsletterSignup({
             <p
               id="newsletter-error-hero"
               role="alert"
-              className="mt-3 text-sm text-red-200"
+              className="mt-3 text-sm text-red-700 dark:text-red-300"
             >
               {message}
             </p>
           )}
-
-          <p className="mt-4 text-sm text-primary-200">
-            Join developers learning with Claude Code
-          </p>
         </div>
       </div>
     )
@@ -244,10 +238,7 @@ export default function NewsletterSignup({
             {status === 'loading' ? (
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
-              <>
-                Subscribe
-                <ArrowRight className="h-4 w-4" />
-              </>
+              <>Subscribe</>
             )}
           </button>
         </form>

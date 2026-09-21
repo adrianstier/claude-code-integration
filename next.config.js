@@ -28,12 +28,15 @@ function legacySubArticleRedirects() {
   })
 }
 
+/**
+ * This configures the webpack MDX loader, which compiles .mdx files that are
+ * imported as modules. Nothing under content/ goes through it — those are read
+ * from disk and rendered by <MDXRemote> at request time, and MDXRemote takes
+ * its own options. The plugins that actually run live in src/lib/mdx-options.ts;
+ * change them there, not here.
+ */
 const withMDX = require('@next/mdx')({
   extension: /\.mdx?$/,
-  options: {
-    remarkPlugins: [require('remark-gfm')],
-    rehypePlugins: [require('rehype-slug'), require('rehype-highlight')],
-  },
 })
 
 /** @type {import('next').NextConfig} */

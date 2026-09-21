@@ -1,9 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import {
-  Plus_Jakarta_Sans,
-  Space_Grotesk,
-  JetBrains_Mono,
-} from 'next/font/google'
+import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google'
 import Script from 'next/script'
 import './globals.css'
 import Navigation from '@/components/Navigation'
@@ -32,13 +28,6 @@ const plusJakarta = Plus_Jakarta_Sans({
 })
 
 // Display font for headings - geometric, distinctive
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-space-grotesk',
-  weight: ['500', '600', '700'],
-})
-
 // Monospace font for code - developer-focused
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
@@ -88,7 +77,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${plusJakarta.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+      className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         {/* JSON-LD Structured Data for AI and Search Engines */}

@@ -2,24 +2,20 @@ import Link from 'next/link'
 import { Metadata } from 'next'
 import { getTrackStats } from '@/lib/tracks'
 import {
+  Code2,
   Rocket,
   BarChart3,
   Hammer,
   Zap,
   Brain,
-  ArrowRight,
-  CheckCircle2,
-  Terminal,
-  BookOpen,
-  Code2,
   GitBranch,
   Settings,
   Keyboard,
   Play,
-  Users,
   Server,
 } from 'lucide-react'
 import { siteConfig, generateFAQSchema } from '@/lib/metadata'
+import HeroTerminal from '@/components/HeroTerminal'
 
 const staticOgImageUrl = `${siteConfig.url}/og-image.png`
 const twitterImageUrl = `${siteConfig.url}/twitter-image`
@@ -282,152 +278,98 @@ export default function Home() {
 
       <main className="relative">
         {/* Hero Section */}
-        <section className="relative overflow-hidden">
-          {/* Background decorations */}
-          <div className="absolute inset-0 overflow-hidden">
-            <div className="absolute right-0 top-0 h-[800px] w-[800px] -translate-y-1/3 translate-x-1/3 rounded-full bg-gradient-to-bl from-primary-200/30 via-transparent to-transparent blur-3xl dark:from-primary-900/20" />
-          </div>
+        <section className="relative">
+          <div className="mx-auto max-w-7xl px-4 pb-14 pt-16 sm:px-6 lg:px-8 lg:pb-20 lg:pt-24">
+            <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14">
+              {/* Left column: the claim, set in the machine's voice. */}
+              <div>
+                <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-tighter text-ink-900 dark:text-paper-50 sm:text-5xl">
+                  Learn Claude Code
+                </h1>
 
-          <div className="relative mx-auto max-w-7xl px-4 pb-24 pt-20 sm:px-6 lg:px-8 lg:pb-32 lg:pt-32">
-            <div className="mx-auto max-w-4xl text-center">
-              {/* Announcement badge */}
-              <Link
-                href="/start-here"
-                className="group mb-8 inline-flex items-center gap-2.5 rounded-full bg-paper-100 px-4 py-2 text-sm font-medium text-ink-700 ring-1 ring-inset ring-ink-200 transition-all hover:bg-paper-200 hover:ring-primary-300 dark:bg-ink-900 dark:text-ink-200 dark:ring-ink-700 dark:hover:bg-ink-800 dark:hover:ring-primary-700"
-              >
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary-500 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-primary-700" />
-                </span>
-                <span>New to Claude Code? Start here</span>
-                <ArrowRight className="h-3.5 w-3.5 text-ink-400 transition-transform group-hover:translate-x-0.5" />
-              </Link>
+                <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-600 dark:text-ink-300 sm:text-xl">
+                  Step-by-step tutorials for VS Code, Git, Python and R.{' '}
+                  <span className="font-medium text-ink-900 dark:text-paper-50">
+                    No experience required.
+                  </span>
+                </p>
 
-              {/* Main headline */}
-              <h1 className="mb-6 font-display text-5xl font-bold tracking-tight text-ink-900 dark:text-paper-50 sm:text-6xl lg:text-7xl">
-                Learn{' '}
-                <span className="text-gradient dark:text-gradient-dark">
-                  Claude Code
-                </span>
-              </h1>
-
-              <p className="mx-auto mb-10 max-w-2xl text-xl leading-relaxed text-ink-600 dark:text-ink-300 sm:text-2xl">
-                Step-by-step tutorials for VS Code, Git/GitHub, Python, and R.{' '}
-                <span className="font-medium text-ink-900 dark:text-paper-50">
-                  No experience required.
-                </span>
-              </p>
-
-              {/* CTA Buttons */}
-              <div className="mb-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
-                <Link
-                  href="/start-here"
-                  className="group relative inline-flex items-center justify-center gap-2 rounded-xl bg-ink-900 px-8 py-4 text-base font-semibold text-paper-50 shadow-lg transition-all hover:shadow-xl active:scale-[0.98] dark:bg-paper-50 dark:text-ink-900"
-                >
-                  <Play className="h-5 w-5" />
-                  <span>Get Started Free</span>
-                  <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-                </Link>
-                <Link
-                  href="/git-github"
-                  className="group inline-flex items-center gap-2 rounded-xl border-2 border-ink-200 bg-white px-8 py-4 text-base font-semibold text-ink-900 transition-all hover:border-ink-300 hover:bg-ink-50 dark:border-ink-700 dark:bg-ink-900 dark:text-paper-50 dark:hover:border-ink-600 dark:hover:bg-ink-800"
-                >
-                  <GitBranch className="h-5 w-5" />
-                  <span>Learn Git & GitHub</span>
-                </Link>
-              </div>
-
-              {/* Social proof */}
-              <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 text-sm text-ink-600 dark:text-ink-300">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-ink-400" />
-                  <span>Free</span>
-                </div>
-                <div className="hidden h-4 w-px bg-ink-200 dark:bg-ink-700 sm:block" />
-                <div className="flex items-center gap-2">
-                  <BookOpen className="h-4 w-4 text-ink-400" />
-                  <span>Step-by-Step</span>
-                </div>
-                <div className="hidden h-4 w-px bg-ink-200 dark:bg-ink-700 sm:block" />
-                <div className="flex items-center gap-2">
-                  <Users className="h-4 w-4 text-ink-400" />
-                  <span>Beginner Friendly</span>
+                <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+                  <Link
+                    href="/start-here"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-ink-900 px-6 py-3.5 text-base font-semibold text-paper-50 transition-colors hover:bg-ink-800 active:scale-[0.99] dark:bg-paper-50 dark:text-ink-900 dark:hover:bg-paper-200"
+                  >
+                    <Play className="h-4 w-4" />
+                    Start the first lesson
+                  </Link>
+                  <Link
+                    href="/git-github"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-ink-200 px-6 py-3.5 text-base font-semibold text-ink-900 transition-colors hover:border-ink-300 hover:bg-ink-50 dark:border-ink-700 dark:text-paper-50 dark:hover:border-ink-600 dark:hover:bg-ink-800"
+                  >
+                    <GitBranch className="h-4 w-4" />
+                    Git &amp; GitHub
+                  </Link>
                 </div>
               </div>
+
+              {/* Right column: the subject itself, rather than a description of it. */}
+              <HeroTerminal />
             </div>
           </div>
         </section>
 
         {/* Learning Tracks Section */}
-        <section id="tracks" className="relative scroll-mt-20 py-24">
+        <section id="tracks" className="relative scroll-mt-20 pb-24 pt-4">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             {/* Section header */}
-            <div className="mb-16 text-center">
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-primary-100 px-4 py-1.5 text-sm font-medium text-primary-700 dark:bg-primary-900/40 dark:text-primary-300">
-                <BookOpen className="h-4 w-4" />
-                <span>Learning Tracks</span>
-              </div>
-              <h2 className="mb-4 font-display text-3xl font-bold text-ink-900 dark:text-paper-50 sm:text-4xl">
-                Choose Your Learning Path
+            <div className="mb-12 max-w-2xl border-t border-ink-200 pt-8 dark:border-ink-800">
+              <h2 className="font-display text-2xl font-semibold tracking-tight text-ink-900 dark:text-paper-50 sm:text-3xl">
+                Choose a track
               </h2>
-              <p className="mx-auto max-w-2xl text-lg text-ink-600 dark:text-ink-300">
-                Start with any track that matches your goals. All paths include
-                hands-on projects and Claude Code integration.
+              <p className="mt-3 text-lg text-ink-600 dark:text-ink-300">
+                Every track starts from zero and ends with something you built.
+                Take them in order or jump to the one your work needs.
               </p>
             </div>
 
-            {/* Track cards grid */}
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {learningTracks.map((track) => {
+            {/* A numbered list, not a card grid: these tracks are a path with
+                an order, so the numbers carry information rather than decorate. */}
+            <ol className="border-t border-ink-200 dark:border-ink-800">
+              {learningTracks.map((track, i) => {
                 const Icon = track.icon
-                // Duration and readiness come from the MDX content, so a card can
+                // Duration and readiness come from the MDX content, so a row can
                 // never advertise a track that has not been written yet.
                 const stats = getTrackStats(track.slug)
-                const tag = stats.available ? track.tag : 'Coming Soon'
-                const tagColor = stats.available
-                  ? track.tagColor
-                  : 'bg-ink-100 dark:bg-ink-800 text-ink-600 dark:text-ink-300'
                 return (
-                  <Link
-                    key={track.title}
-                    href={track.href}
-                    className="group relative flex flex-col rounded-2xl border border-ink-100 bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-ink-200 hover:shadow-lg dark:border-ink-800 dark:bg-ink-900 dark:hover:border-ink-700"
-                  >
-                    {/* Icon */}
-                    <div
-                      className={`flex h-12 w-12 items-center justify-center rounded-xl ${track.iconBg} mb-4`}
+                  <li key={track.title}>
+                    <Link
+                      href={track.href}
+                      className="group grid grid-cols-[auto_1fr] items-baseline gap-x-5 gap-y-1 border-b border-ink-200 py-6 transition-colors hover:bg-paper-100 dark:border-ink-800 dark:hover:bg-ink-900/60 sm:grid-cols-[auto_minmax(0,14rem)_1fr_auto] sm:gap-x-8"
                     >
-                      <Icon className="h-6 w-6 text-ink-900 dark:text-paper-50" />
-                    </div>
-
-                    {/* Content */}
-                    <h3 className="mb-2 font-display text-lg font-bold text-ink-900 dark:text-paper-50">
-                      {track.title}
-                    </h3>
-                    <p className="mb-4 flex-1 text-sm leading-relaxed text-ink-600 dark:text-ink-300">
-                      {track.description}
-                    </p>
-
-                    {/* Footer */}
-                    <div className="mt-auto flex items-center justify-between border-t border-ink-100 pt-4 dark:border-ink-800">
-                      <span className="text-xs text-ink-600 dark:text-ink-300">
-                        {stats.durationLabel}
+                      <span className="select-none font-mono text-sm tabular-nums text-ink-600 transition-colors group-hover:text-primary-700 dark:text-ink-300 dark:group-hover:text-primary-400">
+                        {String(i + 1).padStart(2, '0')}
                       </span>
-                      <span
-                        className={`rounded-full px-2 py-0.5 text-xs font-medium ${tagColor}`}
-                      >
-                        {tag}
-                      </span>
-                    </div>
 
-                    {/* Arrow indicator */}
-                    <div className="absolute right-6 top-6 -translate-x-2 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100">
-                      <ArrowRight className="h-4 w-4 text-ink-600 dark:text-ink-300" />
-                    </div>
-                  </Link>
+                      <span className="flex items-center gap-2.5 font-display text-lg font-medium tracking-tight text-ink-900 dark:text-paper-50">
+                        <Icon
+                          className="h-4 w-4 shrink-0 text-ink-400 dark:text-ink-500"
+                          aria-hidden="true"
+                        />
+                        {track.title}
+                      </span>
+
+                      <span className="col-start-2 text-sm leading-relaxed text-ink-600 dark:text-ink-300 sm:col-start-3">
+                        {track.description}
+                      </span>
+
+                      <span className="col-start-2 font-mono text-xs text-ink-600 dark:text-ink-300 sm:col-start-4 sm:justify-self-end">
+                        {stats.available ? stats.durationLabel : 'Coming soon'}
+                      </span>
+                    </Link>
+                  </li>
                 )
               })}
-            </div>
+            </ol>
           </div>
         </section>
 
@@ -435,60 +377,56 @@ export default function Home() {
         <section className="relative py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             {/* Section header */}
-            <div className="mb-16 text-center">
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-ink-100 px-4 py-1.5 text-sm font-medium text-ink-700 dark:bg-ink-800 dark:text-ink-200">
-                <Terminal className="h-4 w-4" />
-                <span>Interactive Tools</span>
-              </div>
-              <h2 className="mb-4 font-display text-3xl font-bold text-ink-900 dark:text-paper-50 sm:text-4xl">
-                Boost Your Productivity
+            <div className="mb-12 max-w-2xl border-t border-ink-200 pt-8 dark:border-ink-800">
+              <h2 className="font-display text-2xl font-semibold tracking-tight text-ink-900 dark:text-paper-50 sm:text-3xl">
+                Tools
               </h2>
-              <p className="mx-auto max-w-2xl text-lg text-ink-600 dark:text-ink-300">
-                Use our free tools to supercharge your Claude Code workflow
+              <p className="mt-3 text-lg text-ink-600 dark:text-ink-300">
+                Write a CLAUDE.md, find an MCP server, look up a slash command.
+                Nothing to install and nothing to sign up for.
               </p>
             </div>
 
             {/* Tools grid */}
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-ink-200 bg-ink-200 dark:border-ink-800 dark:bg-ink-800 md:grid-cols-2">
               {tools.map((tool) => {
                 const Icon = tool.icon
                 return (
                   <Link
                     key={tool.title}
                     href={tool.href}
-                    className="group relative flex flex-col rounded-2xl border border-ink-100 bg-white p-8 transition-all duration-200 hover:border-primary-300 hover:shadow-lg dark:border-ink-800 dark:bg-ink-900 dark:hover:border-primary-600"
+                    className="group flex flex-col bg-paper-50 p-8 transition-colors hover:bg-paper-100 dark:bg-ink-950 dark:hover:bg-ink-900"
                   >
-                    {/* Icon */}
-                    <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-500 to-amber-500 shadow-lg">
-                      <Icon className="h-7 w-7 text-white" />
-                    </div>
+                    <Icon
+                      className="mb-5 h-5 w-5 text-primary-700 dark:text-primary-400"
+                      aria-hidden="true"
+                    />
 
-                    {/* Content */}
-                    <h3 className="mb-2 font-display text-xl font-bold text-ink-900 dark:text-paper-50">
+                    <h3 className="mb-2 font-display text-lg font-medium tracking-tight text-ink-900 dark:text-paper-50">
                       {tool.title}
                     </h3>
-                    <p className="mb-6 text-ink-600 dark:text-ink-300">
+                    <p className="mb-5 text-sm leading-relaxed text-ink-600 dark:text-ink-300">
                       {tool.description}
                     </p>
 
-                    {/* Features */}
-                    <ul className="mb-6 space-y-2">
-                      {tool.features.map((feature, i) => (
+                    {/* The card is the link, so it needs no "Try it now" line
+                        under it; the features are what the reader is deciding on. */}
+                    <ul className="mt-auto space-y-1.5">
+                      {tool.features.map((feature) => (
                         <li
-                          key={i}
-                          className="flex items-center gap-2 text-sm text-ink-600 dark:text-ink-300"
+                          key={feature}
+                          className="flex items-baseline gap-2.5 font-mono text-xs text-ink-600 dark:text-ink-300"
                         >
-                          <CheckCircle2 className="h-4 w-4 flex-shrink-0 text-primary-500" />
-                          <span>{feature}</span>
+                          <span
+                            aria-hidden="true"
+                            className="text-ink-300 dark:text-ink-600"
+                          >
+                            &#8212;
+                          </span>
+                          {feature}
                         </li>
                       ))}
                     </ul>
-
-                    {/* CTA */}
-                    <div className="mt-auto flex items-center gap-2 text-sm font-semibold text-primary-700 dark:text-primary-400">
-                      <span>Try it now</span>
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    </div>
                   </Link>
                 )
               })}
@@ -500,52 +438,8 @@ export default function Home() {
                 href="/resources"
                 className="inline-flex items-center gap-2 text-sm font-semibold text-ink-600 transition-colors hover:text-primary-700 dark:text-ink-300 dark:hover:text-primary-400"
               >
-                <span>Browse all resources</span>
-                <ArrowRight className="h-4 w-4" />
+                Browse all resources
               </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* Features Section */}
-        <section className="relative py-24">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-3 lg:gap-12">
-              {[
-                {
-                  icon: BookOpen,
-                  title: 'Guided Learning',
-                  description:
-                    'Step-by-step tutorials designed for beginners and experienced developers alike. No prior experience required.',
-                },
-                {
-                  icon: Code2,
-                  title: 'AI-Powered',
-                  description:
-                    'Learn how to effectively partner with Claude for real coding tasks. Write better code, faster.',
-                },
-                {
-                  icon: Hammer,
-                  title: 'Practical Projects',
-                  description:
-                    'Build real projects you can use and share, not just toy examples. Portfolio-ready work.',
-                },
-              ].map((feature) => {
-                const Icon = feature.icon
-                return (
-                  <div key={feature.title} className="text-center lg:text-left">
-                    <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-2xl border border-ink-100 bg-white dark:border-ink-800 dark:bg-ink-800 lg:mx-0">
-                      <Icon className="h-7 w-7 text-primary-700 dark:text-primary-400" />
-                    </div>
-                    <h3 className="mb-3 font-display text-xl font-bold text-ink-900 dark:text-paper-50">
-                      {feature.title}
-                    </h3>
-                    <p className="leading-relaxed text-ink-600 dark:text-ink-300">
-                      {feature.description}
-                    </p>
-                  </div>
-                )
-              })}
             </div>
           </div>
         </section>
@@ -554,32 +448,26 @@ export default function Home() {
         <section className="relative py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="relative overflow-hidden rounded-3xl bg-ink-900 px-8 py-16 dark:bg-ink-800 sm:px-16 sm:py-20">
-              {/* Background decorations */}
-              <div className="absolute inset-0 overflow-hidden">
-                <div className="absolute left-1/2 top-0 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-primary-600/20 to-transparent blur-3xl" />
-              </div>
-
               <div className="relative mx-auto max-w-2xl text-center">
-                <h2 className="mb-6 font-display text-3xl font-bold text-white sm:text-4xl">
-                  Ready to Start Building?
+                <h2 className="mb-5 font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                  Install it and run one command
                 </h2>
                 <p className="mb-10 text-lg text-ink-300">
-                  Join developers learning to build better software with AI
-                  assistance. Get started in less than 10 minutes.
+                  The first lesson takes about ten minutes and ends with Claude
+                  reading a project of yours.
                 </p>
                 <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
                   <Link
                     href="/start-here"
                     className="inline-flex items-center gap-2 rounded-xl bg-white px-8 py-4 text-base font-semibold text-ink-900 shadow-lg transition-all hover:scale-[1.02] hover:shadow-xl active:scale-[0.98]"
                   >
-                    <span>Get Started Now</span>
-                    <ArrowRight className="h-5 w-5" />
+                    Start the first lesson
                   </Link>
                   <Link
                     href="/#tracks"
                     className="inline-flex items-center gap-2 rounded-xl border-2 border-ink-600 px-8 py-4 text-base font-semibold text-white transition-all hover:border-ink-500 hover:bg-ink-800"
                   >
-                    View All Tracks
+                    View all tracks
                   </Link>
                 </div>
               </div>

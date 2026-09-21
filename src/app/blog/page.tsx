@@ -28,7 +28,7 @@ export default async function BlogPage() {
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
       {/* Header */}
       <div className="mb-12 text-center">
-        <h1 className="text-4xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-5xl">
+        <h1 className="font-display text-4xl font-semibold tracking-tight text-ink-900 dark:text-paper-50 sm:text-5xl">
           Blog & Updates
         </h1>
         <p className="mt-4 text-lg text-gray-600 dark:text-gray-300">

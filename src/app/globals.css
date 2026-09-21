@@ -137,24 +137,24 @@
   }
 
   .prose h1 {
-    @apply font-display font-bold text-4xl text-ink-900 dark:text-paper-50;
+    @apply font-display font-semibold tracking-tight text-4xl text-ink-900 dark:text-paper-50;
     @apply mb-6 mt-12 first:mt-0;
   }
 
   .prose h2 {
-    @apply font-display font-bold text-2xl text-ink-900 dark:text-paper-50;
+    @apply font-display font-semibold tracking-tight text-2xl text-ink-900 dark:text-paper-50;
     @apply mb-4 mt-12 pb-3;
     @apply border-b border-ink-100 dark:border-ink-800;
     @apply scroll-mt-24;
   }
 
   .prose h3 {
-    @apply font-display font-semibold text-xl text-ink-800 dark:text-paper-100;
+    @apply font-display font-medium tracking-tight text-xl text-ink-800 dark:text-paper-100;
     @apply mb-3 mt-8 scroll-mt-24;
   }
 
   .prose h4 {
-    @apply font-display font-semibold text-lg text-ink-800 dark:text-paper-100;
+    @apply font-display font-medium tracking-tight text-lg text-ink-800 dark:text-paper-100;
     @apply mb-2 mt-6 scroll-mt-24;
   }
 

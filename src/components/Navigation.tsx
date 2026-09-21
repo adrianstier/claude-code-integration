@@ -10,7 +10,6 @@ import {
   GraduationCap,
   Menu,
   X,
-  ChevronRight,
   Terminal,
   Sparkles,
 } from 'lucide-react'
@@ -113,21 +112,18 @@ export default function Navigation({
           <div className="hidden lg:flex lg:items-center lg:gap-1">
             {navigationItems.map((item) => {
               const active = isActive(item.href)
-              const Icon = item.icon
               return (
                 <Link
                   key={item.name}
                   href={item.href}
-                  className={`group relative flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm transition-all duration-200 ${
+                  aria-current={active ? 'page' : undefined}
+                  className={`relative rounded-lg px-3.5 py-2 text-sm transition-colors ${
                     active
-                      ? 'bg-primary-50 font-semibold text-primary-700 dark:bg-primary-900/30 dark:text-primary-300'
+                      ? 'font-semibold text-primary-700 dark:text-primary-300'
                       : 'font-medium text-ink-600 hover:bg-ink-100 hover:text-ink-900 dark:text-ink-300 dark:hover:bg-ink-800 dark:hover:text-paper-50'
                   }`}
                 >
-                  <Icon
-                    className={`h-4 w-4 transition-transform duration-200 ${!active && 'group-hover:scale-110'}`}
-                  />
-                  <span>{item.name}</span>
+                  {item.name}
                 </Link>
               )
             })}
@@ -154,7 +150,6 @@ export default function Navigation({
               className="inline-flex items-center gap-2 rounded-xl bg-ink-900 px-5 py-2.5 text-sm font-semibold text-paper-50 shadow-sm transition-all hover:scale-[1.02] hover:shadow-md active:scale-[0.98] dark:bg-paper-50 dark:text-ink-900"
             >
               <span>Get Started</span>
-              <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>
 
@@ -224,7 +219,6 @@ export default function Navigation({
               className="flex items-center justify-center gap-2 rounded-xl bg-ink-900 px-4 py-3 text-sm font-semibold text-paper-50 shadow-md dark:bg-paper-50 dark:text-ink-900"
             >
               <span>Get Started</span>
-              <ChevronRight className="h-4 w-4" />
             </Link>
             <a
               href="https://docs.claude.com/en/docs/claude-code/overview"

@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import { Metadata } from 'next'
 import { getTrackMetadata, getAllContent } from '@/lib/mdx'
 import { MDXRemote } from 'next-mdx-remote/rsc'
+import { mdxOptions } from '@/lib/mdx-options'
 import Card from '@/components/Card'
 import CodeBlock from '@/components/CodeBlock'
 import Link from 'next/link'
@@ -314,7 +315,7 @@ export default async function TrackPage({ params }: TrackPageProps) {
 
         {/* Track Header — the page's single h1 (MDX bodies must not repeat it) */}
         <header className="mb-8">
-          <h1 className="text-balance text-3xl font-bold tracking-tight text-ink-900 dark:text-paper-50 sm:text-4xl lg:text-5xl">
+          <h1 className="text-balance font-display text-3xl font-semibold tracking-tight text-ink-900 dark:text-paper-50 sm:text-4xl lg:text-5xl">
             {metadata.frontmatter.title || trackDisplayName}
           </h1>
           {metadata.frontmatter.description && (
@@ -327,7 +328,11 @@ export default async function TrackPage({ params }: TrackPageProps) {
         {/* Track Overview from index.mdx */}
         <div className="mb-12 rounded-2xl border border-gray-100 bg-white p-8 shadow-sm dark:border-gray-700 dark:bg-gray-800">
           <div className="prose prose-lg max-w-none dark:prose-invert">
-            <MDXRemote source={metadata.content} components={components} />
+            <MDXRemote
+              source={metadata.content}
+              components={components}
+              options={mdxOptions}
+            />
           </div>
         </div>
 

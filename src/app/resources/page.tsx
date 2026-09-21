@@ -177,7 +177,7 @@ export default function ResourcesPage() {
           <span className="text-gray-900 dark:text-white">Resources</span>
         </nav>
 
-        <h1 className="text-4xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-5xl">
+        <h1 className="font-display text-4xl font-semibold tracking-tight text-ink-900 dark:text-paper-50 sm:text-5xl">
           Resources
         </h1>
         <p className="mt-4 max-w-3xl text-lg text-gray-600 dark:text-gray-300">
