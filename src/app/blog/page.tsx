@@ -6,7 +6,7 @@ import { siteConfig } from '@/lib/metadata'
 import { formatDate } from '@/lib/utils'
 
 export const metadata: Metadata = {
-  title: 'Blog & Updates | Claude Code Learning Hub',
+  title: 'Blog & Updates',
   description:
     'Stay updated with the latest tutorials, feature announcements, and tips for mastering AI-powered development with Claude Code.',
   openGraph: {
@@ -61,7 +61,7 @@ export default async function BlogPage() {
                       {post.tags.slice(0, 3).map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium dark:bg-gray-700"
+                          className="rounded-full bg-ink-100 px-2 py-0.5 text-xs font-medium text-ink-700 dark:bg-ink-800 dark:text-ink-200"
                         >
                           {tag}
                         </span>

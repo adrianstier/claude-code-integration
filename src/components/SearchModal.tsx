@@ -20,7 +20,8 @@ import {
   Brain,
 } from 'lucide-react'
 
-import type { SearchIndexItem } from '@/lib/search'
+import { STATIC_SEARCH_ITEMS, matchSearchItems } from '@/lib/search-items'
+import type { SearchIndexItem } from '@/lib/search-items'
 
 type SearchItem = SearchIndexItem
 
@@ -40,77 +41,6 @@ const ICONS: Record<string, React.ReactNode> = {
   book: <BookOpen className="h-4 w-4" />,
 }
 
-/**
- * Entries that do not come from content/*. Learning-track entries are derived
- * from the MDX files and passed in as `contentItems`, so new articles are
- * searchable without touching this file.
- */
-const staticItems: SearchItem[] = [
-  {
-    title: 'CLAUDE.md Generator',
-    description: 'Build a project CLAUDE.md interactively',
-    href: '/tools/claude-md-generator',
-    category: 'Tools',
-    iconKey: 'file',
-  },
-  {
-    title: 'Slash Commands Library',
-    description: 'Ready-to-use slash commands for Claude Code',
-    href: '/tools/slash-commands',
-    category: 'Tools',
-    iconKey: 'command',
-  },
-  {
-    title: 'Project Templates',
-    description: 'Starter templates for new projects',
-    href: '/tools/templates',
-    category: 'Tools',
-    iconKey: 'folder',
-  },
-  {
-    title: 'Code Snippets',
-    description: 'Copy-paste patterns for common tasks',
-    href: '/tools/snippets',
-    category: 'Tools',
-    iconKey: 'code',
-  },
-  {
-    title: 'Cheat Sheets',
-    description: 'Quick reference cards for Claude Code, Git, and the terminal',
-    href: '/tools/cheatsheets',
-    category: 'Tools',
-    iconKey: 'fileCode',
-  },
-  {
-    title: 'MCP Server Explorer',
-    description: 'Browse and compare MCP servers',
-    href: '/tools/mcp-explorer',
-    category: 'Tools',
-    iconKey: 'server',
-  },
-  {
-    title: 'Glossary',
-    description: 'Plain-English definitions of Claude Code, Git, and AI terms',
-    href: '/glossary',
-    category: 'Resources',
-    iconKey: 'book',
-  },
-  {
-    title: 'Resources',
-    description: 'Curated guides, docs, and references',
-    href: '/resources',
-    category: 'Resources',
-    iconKey: 'book',
-  },
-  {
-    title: 'Blog',
-    description: 'Updates and notes from the site',
-    href: '/blog',
-    category: 'Resources',
-    iconKey: 'file',
-  },
-]
-
 export default function SearchModal({
   contentItems = [],
 }: {
@@ -123,20 +53,14 @@ export default function SearchModal({
   const router = useRouter()
 
   const searchItems = useMemo(
-    () => [...contentItems, ...staticItems],
+    () => [...contentItems, ...STATIC_SEARCH_ITEMS],
     [contentItems]
   )
 
-  const filteredItems = useMemo(() => {
-    if (!query) return searchItems
-    const lowerQuery = query.toLowerCase()
-    return searchItems.filter(
-      (item) =>
-        item.title.toLowerCase().includes(lowerQuery) ||
-        item.description.toLowerCase().includes(lowerQuery) ||
-        item.category.toLowerCase().includes(lowerQuery)
-    )
-  }, [query, searchItems])
+  const filteredItems = useMemo(
+    () => matchSearchItems(searchItems, query),
+    [query, searchItems]
+  )
 
   // Group items by category
   const groupedItems = useMemo(() => {

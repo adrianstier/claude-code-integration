@@ -375,7 +375,7 @@ export default function MCPExplorerPage() {
                         </span>
                       </div>
                     </div>
-                    <span className="rounded-full bg-gray-100 px-2 py-1 text-xs font-medium text-gray-600 dark:bg-gray-700 dark:text-gray-400">
+                    <span className="rounded-full bg-ink-100 px-2 py-1 text-xs font-medium text-ink-700 dark:bg-ink-800 dark:text-ink-200">
                       {server.category}
                     </span>
                   </div>
@@ -388,7 +388,7 @@ export default function MCPExplorerPage() {
                     {server.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded bg-gray-100 px-2 py-0.5 text-xs text-gray-600 dark:bg-gray-700 dark:text-gray-400"
+                        className="rounded bg-ink-100 px-2 py-0.5 text-xs text-ink-700 dark:bg-ink-800 dark:text-ink-200"
                       >
                         {tag}
                       </span>
@@ -406,7 +406,12 @@ export default function MCPExplorerPage() {
                             `${server.id}-install`
                           )
                         }
-                        className="hover:text-gray-700 dark:hover:text-gray-300"
+                        className="rounded hover:text-ink-900 dark:hover:text-paper-50"
+                        aria-label={
+                          copiedId === `${server.id}-install`
+                            ? `Copied ${server.name} install command`
+                            : `Copy ${server.name} install command`
+                        }
                       >
                         {copiedId === `${server.id}-install` ? (
                           <Check className="h-3 w-3 text-green-500" />
@@ -475,7 +480,12 @@ export default function MCPExplorerPage() {
                               `${server.id}-config`
                             )
                           }
-                          className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+                          className="rounded text-ink-500 hover:text-ink-900 dark:text-ink-400 dark:hover:text-paper-50"
+                          aria-label={
+                            copiedId === `${server.id}-config`
+                              ? `Copied ${server.name} configuration example`
+                              : `Copy ${server.name} configuration example`
+                          }
                         >
                           {copiedId === `${server.id}-config` ? (
                             <Check className="h-4 w-4 text-green-500" />
@@ -506,12 +516,19 @@ export default function MCPExplorerPage() {
                 How to use MCP Servers
               </h3>
               <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                Add server configurations to your{' '}
-                <code className="rounded bg-gray-100 px-1 py-0.5 text-xs dark:bg-gray-700">
-                  ~/.claude/claude_desktop_config.json
+                Register a server with{' '}
+                <code className="rounded bg-ink-100 px-1 py-0.5 text-xs text-ink-700 dark:bg-ink-800 dark:text-ink-200">
+                  claude mcp add
+                </code>
+                , which writes it to{' '}
+                <code className="rounded bg-ink-100 px-1 py-0.5 text-xs text-ink-700 dark:bg-ink-800 dark:text-ink-200">
+                  ~/.claude.json
+                </code>
+                . Restart Claude Code, then run{' '}
+                <code className="rounded bg-ink-100 px-1 py-0.5 text-xs text-ink-700 dark:bg-ink-800 dark:text-ink-200">
+                  /mcp
                 </code>{' '}
-                file, then restart Claude Desktop to enable the new
-                capabilities.
+                to confirm the server connected.
               </p>
               <a
                 href="https://modelcontextprotocol.io"

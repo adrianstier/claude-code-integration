@@ -372,7 +372,7 @@ export function generateOrganizationSchema() {
     '@type': 'Organization',
     name: siteConfig.name,
     url: siteConfig.url,
-    logo: `${siteConfig.url}/logo.png`,
+    logo: `${siteConfig.url}/icon-512.png`,
     sameAs: [
       'https://github.com/anthropics/claude-code',
       'https://twitter.com/anthropic',
@@ -410,7 +410,9 @@ export function generateArticleSchema(
       url: siteConfig.url,
       logo: {
         '@type': 'ImageObject',
-        url: `${siteConfig.url}/logo.png`,
+        url: `${siteConfig.url}/icon-512.png`,
+        width: 512,
+        height: 512,
       },
     },
     datePublished: datePublished || new Date().toISOString(),
@@ -458,7 +460,9 @@ export function generateVideoSchema(
       url: siteConfig.url,
       logo: {
         '@type': 'ImageObject',
-        url: `${siteConfig.url}/logo.png`,
+        url: `${siteConfig.url}/icon-512.png`,
+        width: 512,
+        height: 512,
       },
     },
   }

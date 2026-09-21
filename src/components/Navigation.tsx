@@ -15,7 +15,7 @@ import {
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import SearchModal from './SearchModal'
-import type { SearchIndexItem } from '@/lib/search'
+import type { SearchIndexItem } from '@/lib/search-items'
 import ThemeToggle from './ThemeToggle'
 
 const navigationItems: Array<{

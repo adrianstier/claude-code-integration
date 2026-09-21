@@ -288,10 +288,14 @@ export default function SlashCommandsLibrary() {
         <div className="grid gap-4 md:grid-cols-2">
           {/* Search */}
           <div>
-            <label className="mb-2 block text-sm font-semibold text-gray-700 dark:text-gray-300">
+            <label
+              htmlFor="command-search"
+              className="mb-2 block text-sm font-semibold text-gray-700 dark:text-gray-300"
+            >
               Search Commands
             </label>
             <input
+              id="command-search"
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
@@ -302,10 +306,14 @@ export default function SlashCommandsLibrary() {
 
           {/* Category */}
           <div>
-            <label className="mb-2 block text-sm font-semibold text-gray-700 dark:text-gray-300">
+            <label
+              htmlFor="command-category"
+              className="mb-2 block text-sm font-semibold text-gray-700 dark:text-gray-300"
+            >
               Category
             </label>
             <select
+              id="command-category"
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
               className="w-full rounded-lg border border-gray-300 bg-white px-4 py-2 text-gray-900 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-200 dark:border-gray-600 dark:bg-gray-900 dark:text-white dark:focus:ring-primary-800"

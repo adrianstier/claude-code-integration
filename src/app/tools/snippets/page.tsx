@@ -391,8 +391,8 @@ export default function SnippetsPage() {
     const colors: Record<string, string> = {
       bash: 'bg-gray-700 text-gray-100',
       python: 'bg-blue-600 text-white',
-      typescript: 'bg-blue-500 text-white',
-      sql: 'bg-orange-500 text-white',
+      typescript: 'bg-blue-600 text-white',
+      sql: 'bg-orange-700 text-white',
     }
     return colors[language] || 'bg-gray-500 text-white'
   }
@@ -514,7 +514,7 @@ export default function SnippetsPage() {
                     {snippet.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded bg-gray-100 px-2 py-0.5 text-xs text-gray-600 dark:bg-gray-700 dark:text-gray-400"
+                        className="rounded bg-ink-100 px-2 py-0.5 text-xs text-ink-700 dark:bg-ink-800 dark:text-ink-200"
                       >
                         {tag}
                       </span>

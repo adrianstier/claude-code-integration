@@ -1,20 +1,18 @@
+/**
+ * Server-only half of the search index.
+ *
+ * Content entries are derived from the MDX files at build time, so new
+ * articles become searchable without touching this file. The client-safe half
+ * — the SearchIndexItem shape, the fixed entries and the matcher — lives in
+ * ./search-items, because this module reaches the filesystem through ./mdx.
+ */
 import { getAllContent, getContentBySlug } from './mdx'
 import { ALL_TRACK_SLUGS, TRACK_NAMES } from './constants'
+import { STATIC_SEARCH_ITEMS } from './search-items'
+import type { SearchIndexItem } from './search-items'
 
-/**
- * A search entry as it crosses the server/client boundary.
- *
- * Icons cannot be serialized, so entries carry an `iconKey` that SearchModal
- * maps to a Lucide component. Content entries are derived from the MDX files
- * at build time, so new articles appear in search automatically.
- */
-export interface SearchIndexItem {
-  title: string
-  description: string
-  href: string
-  category: string
-  iconKey: string
-}
+export type { SearchIndexItem }
+export { STATIC_SEARCH_ITEMS, matchSearchItems } from './search-items'
 
 /** Track slug -> icon key used by SearchModal. */
 const TRACK_ICONS: Record<string, string> = {
@@ -60,4 +58,9 @@ export function getContentSearchItems(): SearchIndexItem[] {
   }
 
   return items
+}
+
+/** Every searchable entry: content-derived tracks plus the fixed pages. */
+export function getAllSearchItems(): SearchIndexItem[] {
+  return [...getContentSearchItems(), ...STATIC_SEARCH_ITEMS]
 }

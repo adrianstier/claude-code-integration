@@ -528,7 +528,7 @@ export default function TemplatesPage() {
                   {template.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded bg-gray-100 px-2 py-0.5 text-xs text-gray-600 dark:bg-gray-700 dark:text-gray-400"
+                      className="rounded bg-ink-100 px-2 py-0.5 text-xs text-ink-700 dark:bg-ink-800 dark:text-ink-200"
                     >
                       {tag}
                     </span>

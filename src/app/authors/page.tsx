@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: 'Authors & Contributors',
   description:
     'Meet the team behind Claude Code Learning Hub. Expert developers and educators creating comprehensive tutorials for AI-powered development.',
+  alternates: { canonical: `${siteConfig.url}/authors` },
   openGraph: {
     title: 'Authors & Contributors | Claude Code Learning Hub',
     description:

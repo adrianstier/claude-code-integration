@@ -1,4 +1,6 @@
 import { test, expect, Page } from '@playwright/test'
+import fs from 'node:fs'
+import path from 'node:path'
 import AxeBuilder from '@axe-core/playwright'
 
 /**
@@ -14,26 +16,61 @@ import AxeBuilder from '@axe-core/playwright'
  * a card, so a light-only run reports a clean sheet on a broken page.
  */
 
-const ROUTES = [
-  '/',
-  '/start-here',
-  '/start-here/mac-setup',
-  '/start-here/quick-start-exercise',
-  '/advanced-topics',
-  '/advanced-topics/best-practices',
-  '/agents',
-  '/mcp',
-  '/mcp/mcp-fundamentals',
-  '/whats-new',
-  '/troubleshooting',
-  '/compare',
-  '/glossary',
-  '/resources',
-  '/blog',
-  '/tools/claude-md-generator',
-  '/tools/claude-md-generator/nextjs-supabase',
-  '/tools/agent-or-workflow',
-] as const
+/**
+ * Every route, derived rather than listed.
+ *
+ * This was a hand-maintained list of 18 URLs, and everything outside it went
+ * unaudited: a full sweep turned up unnamed buttons, an unlabelled select and
+ * a dozen contrast failures on pages the list happened to omit. A list that
+ * has to be updated by hand is a list that silently stops covering the site.
+ */
+function discoverRoutes(): string[] {
+  const routes = new Set<string>(['/'])
+
+  // Content-derived: every track landing page and every article in it.
+  const contentDir = path.join(process.cwd(), 'content')
+  for (const track of fs.readdirSync(contentDir)) {
+    const dir = path.join(contentDir, track)
+    if (!fs.statSync(dir).isDirectory()) continue
+    const files = fs
+      .readdirSync(dir)
+      .filter((f) => f.endsWith('.mdx') || f.endsWith('.md'))
+
+    if (track === 'blog') {
+      for (const f of files) routes.add(`/blog/${f.replace(/\.mdx?$/, '')}`)
+      continue
+    }
+    routes.add(`/${track}`)
+    for (const f of files) {
+      if (f.startsWith('index.')) continue
+      routes.add(`/${track}/${f.replace(/\.mdx?$/, '')}`)
+    }
+  }
+
+  // App-router pages, skipping dynamic segments and route handlers.
+  const appDir = path.join(process.cwd(), 'src', 'app')
+  const walk = (dir: string) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name)
+      if (entry.isDirectory()) {
+        if (!entry.name.startsWith('[') && !entry.name.startsWith('('))
+          walk(full)
+        continue
+      }
+      if (entry.name !== 'page.tsx') continue
+      const rel = path.relative(appDir, dir)
+      routes.add(rel === '' ? '/' : `/${rel}`)
+    }
+  }
+  walk(appDir)
+
+  return [...routes].sort()
+}
+
+const ROUTES = discoverRoutes()
+
+// One dynamic page per collection, so the [param] templates are covered too.
+const EXTRA_ROUTES = ['/tools/claude-md-generator/nextjs-supabase'] as const
 
 const THEMES = ['light', 'dark'] as const
 
@@ -82,7 +119,7 @@ function describe(
 
 for (const theme of THEMES) {
   test.describe(`accessibility (${theme})`, () => {
-    for (const route of ROUTES) {
+    for (const route of [...ROUTES, ...EXTRA_ROUTES]) {
       test(`${route} has no WCAG A/AA violations`, async ({ page }) => {
         await useTheme(page, theme)
         await page.goto(route, { waitUntil: 'networkidle' })

@@ -74,6 +74,33 @@ function initMermaid(isDark: boolean) {
   })
 }
 
+/**
+ * Namespaces every id inside a rendered mermaid SVG.
+ *
+ * Mermaid derives its internal node and edge ids from the diagram source, not
+ * from the id passed to render(), so two diagrams that both use nodes A/B/C
+ * emit the same `flowchart-A-0` and `L_A_B_0` ids. A page with more than one
+ * diagram therefore shipped duplicate ids — invalid HTML, and enough to break
+ * any getElementById or in-page anchor that lands on the wrong copy.
+ */
+function namespaceSvgIds(svg: string, prefix: string): string {
+  const ids = new Set<string>()
+  for (const m of svg.matchAll(/\sid="([^"]+)"/g)) ids.add(m[1])
+  let out = svg
+  for (const id of ids) {
+    // Escape for use in a RegExp; mermaid ids can contain dots and dashes.
+    const e = id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    out = out
+      .replace(new RegExp(`\\sid="${e}"`, 'g'), ` id="${prefix}-${id}"`)
+      .replace(new RegExp(`url\\(#${e}\\)`, 'g'), `url(#${prefix}-${id})`)
+      .replace(
+        new RegExp(`((?:xlink:)?href)="#${e}"`, 'g'),
+        `$1="#${prefix}-${id}"`
+      )
+  }
+  return out
+}
+
 export default function Diagram({
   children,
   title,
@@ -114,7 +141,7 @@ export default function Diagram({
           withClassDefs(children, isDark)
         )
         if (cancelled) return
-        setSvg(renderedSvg)
+        setSvg(namespaceSvgIds(renderedSvg, id))
         setError(null)
       } catch (err) {
         if (cancelled) return

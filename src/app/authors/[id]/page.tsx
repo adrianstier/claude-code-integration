@@ -72,6 +72,7 @@ export async function generateMetadata({
   return {
     title: `${author.name} - Author`,
     description: author.bio,
+    alternates: { canonical: `${siteConfig.url}/authors/${author.id}` },
     openGraph: {
       title: `${author.name} | Claude Code Learning Hub`,
       description: author.bio,

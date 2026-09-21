@@ -41,19 +41,19 @@ export default function CodeBlock({
     bash: { color: 'bg-ink-700', label: 'Bash', icon: 'terminal' },
     shell: { color: 'bg-ink-700', label: 'Shell', icon: 'terminal' },
     zsh: { color: 'bg-ink-700', label: 'Zsh', icon: 'terminal' },
-    javascript: { color: 'bg-yellow-600', label: 'JavaScript', icon: 'file' },
-    js: { color: 'bg-yellow-600', label: 'JavaScript', icon: 'file' },
+    javascript: { color: 'bg-yellow-700', label: 'JavaScript', icon: 'file' },
+    js: { color: 'bg-yellow-700', label: 'JavaScript', icon: 'file' },
     typescript: { color: 'bg-blue-600', label: 'TypeScript', icon: 'file' },
     ts: { color: 'bg-blue-600', label: 'TypeScript', icon: 'file' },
     tsx: { color: 'bg-blue-600', label: 'TSX', icon: 'file' },
-    jsx: { color: 'bg-yellow-600', label: 'JSX', icon: 'file' },
+    jsx: { color: 'bg-yellow-700', label: 'JSX', icon: 'file' },
     python: { color: 'bg-blue-700', label: 'Python', icon: 'file' },
     py: { color: 'bg-blue-700', label: 'Python', icon: 'file' },
     r: { color: 'bg-blue-700', label: 'R', icon: 'file' },
     json: { color: 'bg-ink-600', label: 'JSON', icon: 'file' },
     css: { color: 'bg-purple-600', label: 'CSS', icon: 'file' },
     scss: { color: 'bg-pink-600', label: 'SCSS', icon: 'file' },
-    html: { color: 'bg-orange-600', label: 'HTML', icon: 'file' },
+    html: { color: 'bg-orange-700', label: 'HTML', icon: 'file' },
     markdown: { color: 'bg-ink-600', label: 'Markdown', icon: 'file' },
     md: { color: 'bg-ink-600', label: 'Markdown', icon: 'file' },
     yaml: { color: 'bg-red-600', label: 'YAML', icon: 'file' },
@@ -61,7 +61,7 @@ export default function CodeBlock({
     sql: { color: 'bg-orange-700', label: 'SQL', icon: 'file' },
     graphql: { color: 'bg-pink-600', label: 'GraphQL', icon: 'file' },
     rust: { color: 'bg-orange-800', label: 'Rust', icon: 'file' },
-    go: { color: 'bg-cyan-600', label: 'Go', icon: 'file' },
+    go: { color: 'bg-cyan-700', label: 'Go', icon: 'file' },
     java: { color: 'bg-red-700', label: 'Java', icon: 'file' },
     c: { color: 'bg-blue-800', label: 'C', icon: 'file' },
     cpp: { color: 'bg-blue-800', label: 'C++', icon: 'file' },
@@ -102,13 +102,11 @@ export default function CodeBlock({
           {displayTitle && (
             <div className="ml-2 flex items-center gap-2">
               {config.icon === 'terminal' ? (
-                <Terminal className="h-4 w-4 opacity-70" />
+                <Terminal className="h-4 w-4" />
               ) : (
-                <FileCode className="h-4 w-4 opacity-70" />
+                <FileCode className="h-4 w-4" />
               )}
-              <span className="text-sm font-medium opacity-90">
-                {displayTitle}
-              </span>
+              <span className="text-sm font-medium">{displayTitle}</span>
             </div>
           )}
         </div>
@@ -124,7 +122,7 @@ export default function CodeBlock({
             onClick={handleCopy}
             className={cn(
               'flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-all',
-              'bg-white/10 hover:bg-white/20 active:scale-95',
+              'bg-black/25 hover:bg-black/40 active:scale-95',
               copied && 'bg-green-500/30'
             )}
             aria-label={copied ? 'Copied' : 'Copy code'}
@@ -146,7 +144,12 @@ export default function CodeBlock({
 
       {/* Code Content */}
       <div className="relative bg-ink-950 dark:bg-ink-950">
-        <pre className="overflow-x-auto p-0 text-sm">
+        <pre
+          className="overflow-x-auto p-0 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary-400"
+          tabIndex={0}
+          role="region"
+          aria-label={`${config.label} code${displayTitle ? `: ${displayTitle}` : ''}`}
+        >
           {/* `min-w-max` makes the rows as wide as their longest line so the
               <pre> above actually scrolls. Without it the rows were capped at
               the container width and long lines escaped sideways, widening the

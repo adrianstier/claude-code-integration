@@ -3,7 +3,7 @@ import { Metadata } from 'next'
 import { Home, Search, BookOpen, ArrowRight, Rocket } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Page Not Found | Claude Code Learning Hub',
+  title: 'Page Not Found',
   description:
     'The page you are looking for could not be found. Explore our learning tracks, tools, and resources to master AI-powered development with Claude Code.',
   robots: {

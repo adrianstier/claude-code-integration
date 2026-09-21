@@ -4,7 +4,9 @@ import { siteConfig } from '@/lib/metadata'
 export const metadata: Metadata = {
   title: {
     template: `%s | Tools | ${siteConfig.name}`,
-    default: 'Developer Tools | Claude Code Learning Hub',
+    // The root template appends the site name; repeating it here
+    // rendered "… | Claude Code Learning Hub | Claude Code Learning Hub".
+    default: 'Developer Tools',
   },
   description:
     'Free developer tools for Claude Code: project templates, code snippets, cheatsheets, MCP server explorer, and CLAUDE.md generator. Boost your AI-assisted development workflow.',
