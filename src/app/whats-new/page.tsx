@@ -68,6 +68,38 @@ const CATEGORY_STYLE: Record<Change['category'], string> = {
 
 const CHANGES: Change[] = [
   {
+    title: 'Sandboxed Bash commands now ask for permission by default',
+    category: 'safety',
+    what: "Bash commands that ran inside Claude Code's command sandbox used to execute without a prompt, since the sandbox itself was treated as the safety boundary. They now go through the normal permission flow like any other command.",
+    meaning:
+      "If you turned on sandboxing specifically to get hands-off, no-prompt execution, that stops working after this update -- set sandbox.autoAllowBashIfSandboxed: true to keep the old behavior. If you wanted the sandbox as a second layer behind real permission prompts, there's nothing to change.",
+    href: '/advanced-topics/best-practices',
+    hrefLabel: 'Configuring permissions',
+  },
+  {
+    title: "Scheduled tasks and /loop now ask before running a skill with its own hooks",
+    category: 'safety',
+    what: 'A scheduled task or /loop run used to execute a skill that declares allowed-tools or hooks without pausing to ask. It now stops to ask first, the same way an interactive session would.',
+    meaning:
+      "If any of your unattended /loop runs or scheduled tasks invoke a skill like that, they'll now stall waiting for an answer nobody is there to give. Add Skill(name) to permissions.allow for that skill so the run keeps going unattended.",
+    href: '/advanced-topics/productivity-features',
+    hrefLabel: 'Scheduling tasks with /loop',
+  },
+  {
+    title: 'Code Mode lets Claude write JavaScript to call its tools',
+    category: 'extend',
+    what: "Code Mode is a new experimental, opt-in mode where Claude calls its tools by writing and running a JavaScript script, instead of making one tool call at a time. It's off by default and switched on per organization.",
+    meaning:
+      "This targets complex, multi-step tool use -- chaining several tool calls together in one script rather than a back-and-forth sequence of individual calls. Nothing changes for you unless you or your organization turns it on.",
+  },
+  {
+    title: 'Fable 5.2 is now the default Fable model',
+    category: 'models',
+    what: 'Claude Fable 5.2 (claude-fable-5-2) ships with a 1M-token context window and new per-token pricing, and existing Fable 5.1 picks move onto it automatically -- right away on Pro and Max, and on Team or Enterprise plans once the organization allows it.',
+    meaning:
+      "If you use Fable, you don't need to do anything -- you're carried onto the newer model and its larger context window. If you specifically relied on Fable 5.1's behavior, run /model claude-fable-5-1 to switch back.",
+  },
+  {
     title: 'MCP tool calls that run as tasks now move to the background automatically',
     category: 'workflow',
     what: "When an MCP server marks a tool call as a task -- its way of flagging a long-running job -- Claude Code in the terminal now moves it to the background right away and tells Claude the result once it finishes, instead of the turn sitting frozen on that one call. CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND brings back the old wait-in-place behavior if you need it.",
@@ -147,36 +179,6 @@ const CHANGES: Change[] = [
     meaning:
       "If auto mode keeps asking you things it should already know -- your test command, which directories are safe to write to -- run /auto-mode-setup once instead of tuning permission rules by hand. It's a one-time setup step, not something that runs for you automatically.",
   },
-  {
-    title: 'Resuming an old conversation now warns about your 5-hour limit',
-    category: 'workflow',
-    what: 'On Pro and Max plans, resuming a conversation that has gone inactive now warns you first if doing so would use a noticeable share of your 5-hour usage limit, before you are committed to it.',
-    meaning:
-      "You get a real choice at that point: resume anyway, or start a fresh conversation and ask Claude to look up the old one when you need something from it. Worth knowing if you habitually resume old sessions -- the cost of doing so used to be invisible until it hit.",
-  },
-  {
-    title: 'A new sandbox setting lets Linux commands create user namespaces',
-    category: 'safety',
-    what: 'A new sandbox.allowNestedUserNamespaces setting lets sandboxed commands on Linux create their own user namespaces, which is what tools like Chromium and rootless podman need in order to run.',
-    meaning:
-      "Turning it on is a real tradeoff, not a free unlock: the same mechanism also lets a sandboxed command get around the sandbox's file protections. Only enable it if you actually run Chromium-based tools or rootless podman through Claude Code, and go in knowing you're loosening the sandbox to do it.",
-  },
-  {
-    title: 'Dangerous rm commands no longer stall unattended sessions',
-    category: 'safety',
-    what: 'In bypass permissions mode in the Desktop app and VS Code, a dangerous rm or rmdir command used to still stop for a confirmation prompt. It is now denied immediately, with a hint for Claude to rewrite the command, instead of waiting on an answer nobody is there to give.',
-    meaning:
-      "If you run bypass-permissions sessions unattended, they no longer hang indefinitely on a risky delete waiting for a prompt that will never be answered -- Claude gets steered toward a safer rewrite and keeps working. The safety check itself didn't get weaker, only the blocking confirmation step did.",
-    href: '/advanced-topics/best-practices',
-    hrefLabel: 'Configuring permissions',
-  },
-  {
-    title: "sed -i now runs for real, and /rewind can't undo it",
-    category: 'workflow',
-    what: 'Claude Code used to show sed -i commands through a simulated file-edit preview, similar to the Edit tool. It now goes through the same approval as any other Bash command and runs exactly as written.',
-    meaning:
-      "The practical change is that /rewind no longer undoes a sed -i edit, the same as it already couldn't undo other file changes made through Bash. If you lean on /rewind as a safety net, don't assume it covers edits made with sed -i.",
-  },
 ]
 
 export default function WhatsNewPage() {
@@ -218,8 +220,8 @@ export default function WhatsNewPage() {
           </p>
 
           <p className="mt-4 text-sm text-ink-600 dark:text-ink-300">
-            Covering releases through <strong>2.1.319</strong> · last reviewed{' '}
-            <time dateTime="2026-11-09">9 November 2026</time> ·{' '}
+            Covering releases through <strong>2.1.325</strong> · last reviewed{' '}
+            <time dateTime="2026-11-16">16 November 2026</time> ·{' '}
             <a
               href="https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
               target="_blank"
