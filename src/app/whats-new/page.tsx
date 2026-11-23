@@ -68,6 +68,45 @@ const CATEGORY_STYLE: Record<Change['category'], string> = {
 
 const CHANGES: Change[] = [
   {
+    title: 'easel draws charts automatically, built in',
+    category: 'extend',
+    what: "Claude Code now ships with easel, a built-in mod that draws a chart when you ask for one, and under MCP metrics results, on Pro and Max plans -- and on Team and Enterprise where it's available -- on macOS and Linux.",
+    meaning:
+      "Ask for a visualization of some data and you may get an actual chart back with no setup on your end. If you'd rather it stayed out of the way, turn automatic charts off in /config.",
+  },
+  {
+    title: 'Scheduled tasks and /loop now run for up to 30 days',
+    category: 'workflow',
+    what: 'A recurring scheduled task or /loop keeps running for up to 30 days now, instead of 7, as long as its session stays alive -- and Claude Code tells you when one is about to expire. Tasks you scheduled before this release are still on the old 7-day clock.',
+    meaning:
+      "If you lean on /loop for ongoing monitoring or automation, it now survives nearly a month unattended instead of a week. Recreate anything you scheduled earlier if you want it on the longer runway.",
+    href: '/advanced-topics/productivity-features',
+    hrefLabel: 'Scheduling tasks with /loop',
+  },
+  {
+    title: '/code-review now splits bugs from cleanup, and labels severity',
+    category: 'workflow',
+    what: "/code-review on most models no longer reports reuse, simplification or efficiency suggestions -- it sticks to bugs and CLAUDE.md violations, tags each one Important, Pre-existing or Nit, and ends with a suggested fix. A new /simplify command covers the cleanup findings /code-review used to include.",
+    meaning:
+      "If you relied on /code-review for both correctness and quality nits, you now run two commands instead of one -- /code-review for bugs, /simplify for everything else. The trade-off is a shorter, more scannable report from each.",
+  },
+  {
+    title: 'Auto mode now covers Opus 4.6 and Sonnet 4.6 on third-party platforms',
+    category: 'safety',
+    what: "Auto mode -- Claude Code's lighter-touch permission mode -- now works for Opus 4.6 and Sonnet 4.6 on Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry and the Claude apps gateway. An interactive session on one of those that hasn't picked a permission mode now starts in auto mode instead of asking before every action.",
+    meaning:
+      "If you run Claude Code through one of these providers on a 4.6-generation model, expect fewer permission prompts by default from now on. Set disableAutoMode if you'd rather every session start in full manual mode.",
+    href: '/advanced-topics/best-practices',
+    hrefLabel: 'Configuring permissions',
+  },
+  {
+    title: 'Shell start-up files can now run before you approve the command',
+    category: 'safety',
+    what: "To shave time off your first Bash command, Claude Code may now start running your shell's start-up files -- .bashrc, .zshrc, and the like -- before you've actually approved the command, and they keep running even if you end up declining it.",
+    meaning:
+      "If those files have side effects you don't want firing on a command you haven't approved yet, set CLAUDE_CODE_DISABLE_SHELL_HEAD_START=1 to turn this off. Otherwise you'll just notice your first command each session responding faster.",
+  },
+  {
     title: 'Sandboxed Bash commands now ask for permission by default',
     category: 'safety',
     what: "Bash commands that ran inside Claude Code's command sandbox used to execute without a prompt, since the sandbox itself was treated as the safety boundary. They now go through the normal permission flow like any other command.",
@@ -138,47 +177,6 @@ const CHANGES: Change[] = [
     meaning:
       "If you've leaned on Opus 4.8 fast mode for the speed, move to Opus 5.5 before the end of November -- it's the model that keeps that speedup. Switching now beats discovering the hard error after removal day.",
   },
-  {
-    title: 'CLAUDE_CODE_SUBAGENT_EFFORT sets a default effort for subagents',
-    category: 'extend',
-    what: 'A new CLAUDE_CODE_SUBAGENT_EFFORT environment variable sets the effort level subagents run at when nothing else specifies one, instead of them inheriting the parent session\'s effort.',
-    meaning:
-      'If you build with subagents and want them to run cheap and fast regardless of what effort the main session is using, this is one environment variable instead of setting effort on every agent call.',
-    href: '/agents/multi-agent-architectures',
-    hrefLabel: 'Working with subagents',
-  },
-  {
-    title: 'permissions.blockWritesOutsideWorkingDirectories locks edits to your project',
-    category: 'safety',
-    what: 'A new permissions.blockWritesOutsideWorkingDirectories setting makes Write, Edit and NotebookEdit refuse any path outside your working directories, in every permission mode -- bypass permissions and auto mode included.',
-    meaning:
-      "It's off by default, so nothing changes until you opt in. Turn it on if you want a hard floor under file edits that holds even in the permission modes that otherwise skip prompts.",
-    href: '/advanced-topics/best-practices',
-    hrefLabel: 'Configuring permissions',
-  },
-  {
-    title: 'Idle compaction now also runs in VS Code and Claude Desktop',
-    category: 'workflow',
-    what: "Idle compaction -- already automatic in the terminal -- now also runs in VS Code and Claude Desktop's Code tab: a conversation over roughly 200K tokens left idle gets summarized, and that summary is used on your next message once the prompt cache has lapsed.",
-    meaning:
-      "If you work in VS Code or Desktop and step away from a long conversation, don't be alarmed to find it already compacted when you're back -- it's the same safeguard the terminal already had. Turn it off in /config if you'd rather compact manually.",
-    href: '/advanced-topics/productivity-features',
-    hrefLabel: 'Managing your context window',
-  },
-  {
-    title: 'ultrathink now reliably pushes a turn to xhigh effort',
-    category: 'workflow',
-    what: "Typed in the interactive terminal, ultrathink now runs that turn at xhigh effort specifically on Opus 5.5, Sonnet 5.5, Haiku 5.5 and Fable 5.1 through Anthropic's API. Typed while Claude is already working, it raises the effort for the rest of that turn instead of only at the start.",
-    meaning:
-      "If you've typed ultrathink mid-task before and weren't sure it did anything, it now visibly raises effort from that point forward -- a way to escalate a turn that's going in circles without restarting it. The rainbow highlight only shows where it can actually take effect.",
-  },
-  {
-    title: '/auto-mode-setup teaches auto mode your project\'s conventions',
-    category: 'config',
-    what: 'A new /auto-mode-setup command reads your project and recent sessions, then uses what it learns to tune how auto mode behaves in this project. It now also runs on Bedrock, Vertex, Foundry, the Claude apps gateway, and sessions with telemetry turned off.',
-    meaning:
-      "If auto mode keeps asking you things it should already know -- your test command, which directories are safe to write to -- run /auto-mode-setup once instead of tuning permission rules by hand. It's a one-time setup step, not something that runs for you automatically.",
-  },
 ]
 
 export default function WhatsNewPage() {
@@ -220,8 +218,8 @@ export default function WhatsNewPage() {
           </p>
 
           <p className="mt-4 text-sm text-ink-600 dark:text-ink-300">
-            Covering releases through <strong>2.1.325</strong> · last reviewed{' '}
-            <time dateTime="2026-11-16">16 November 2026</time> ·{' '}
+            Covering releases through <strong>2.1.330</strong> · last reviewed{' '}
+            <time dateTime="2026-11-23">23 November 2026</time> ·{' '}
             <a
               href="https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
               target="_blank"
