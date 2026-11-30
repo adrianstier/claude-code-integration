@@ -68,6 +68,42 @@ const CATEGORY_STYLE: Record<Change['category'], string> = {
 
 const CHANGES: Change[] = [
   {
+    title: 'MCP servers can now ship their own skills (beta)',
+    category: 'extend',
+    what: "MCP servers can now bundle skills that Claude Code pulls in automatically, in beta, alongside the ones you install yourself. They show up in the `/` menu labeled `server:skill` so you can tell where each one came from -- skills you added locally keep their plain names.",
+    meaning:
+      "If you build MCP servers, you no longer need a separate plugin just to ship a skill alongside one. For everyday users this mostly means a few new, clearly-labeled entries in the `/` menu from servers you already connect.",
+    href: '/mcp/mcp-fundamentals',
+    hrefLabel: 'MCP fundamentals',
+  },
+  {
+    title: 'Auto mode now covers Sonnet 5 and 5.5 on more enterprise platforms',
+    category: 'safety',
+    what: "Auto mode -- Claude Code's lighter-touch permission mode -- now also kicks in for terminal and VS Code sessions on Sonnet 5 or 5.5 through Amazon Bedrock Mantle, Google Cloud's Agent Platform and Microsoft Foundry. A session on one of those that hasn't picked a permission mode now starts in auto mode instead of asking before every action.",
+    meaning:
+      "This extends the auto-mode rollout from the previous update to more enterprise platforms and model versions. If you run Claude Code through one of these and want full manual control instead, set disableAutoMode to \"disable\".",
+    href: '/advanced-topics/best-practices',
+    hrefLabel: 'Configuring permissions',
+  },
+  {
+    title: 'Tap-mode voice dictation now listens much longer before stopping',
+    category: 'workflow',
+    what: "Tap-mode dictation used to give up after 15 seconds of silence or a 2-minute cap. It now waits up to 60 seconds without new words, or 10 minutes total, and stops cleanly -- saying why -- when you send the prompt, edit it, cover the panel, or lose the connection.",
+    meaning:
+      "If tap-mode has cut you off mid-thought in the past, that should happen far less now -- you get real pauses to think without the mic dropping. There's nothing to turn on; it's just how tap-mode behaves from this update on.",
+    href: '/start-here/voice-and-remote',
+    hrefLabel: 'Voice and remote access',
+  },
+  {
+    title: 'Managed plugin marketplaces will start auto-updating by default',
+    category: 'config',
+    what: 'Anthropic has announced that plugin marketplaces listed in managed extraKnownMarketplaces settings will start auto-updating themselves by default, in a release landing on or after November 30, 2026. Until then they still only update when someone runs the update by hand.',
+    meaning:
+      "If your organization manages plugin marketplaces centrally, plan for plugins changing out from under you without anyone triggering an update once this ships. Set \"autoUpdate\": false on a marketplace entry now if you want to keep pinning it.",
+    href: '/advanced-topics/plugins-and-hooks',
+    hrefLabel: 'Plugins and hooks',
+  },
+  {
     title: 'easel draws charts automatically, built in',
     category: 'extend',
     what: "Claude Code now ships with easel, a built-in mod that draws a chart when you ask for one, and under MCP metrics results, on Pro and Max plans -- and on Team and Enterprise where it's available -- on macOS and Linux.",
@@ -145,38 +181,6 @@ const CHANGES: Change[] = [
     meaning:
       "If you connect MCP servers that kick off slow jobs -- a long query, a build, a deploy -- Claude Code no longer stalls on that single call, and you can keep giving it instructions while the job runs. You don't need to change anything to get this; it only kicks in for servers that actually declare tasks, and the environment variable exists for scripts that depended on the old blocking behavior.",
   },
-  {
-    title: 'permissions.denyInsteadOfPrompting skips the prompt and just says no',
-    category: 'safety',
-    what: 'A new permissions.denyInsteadOfPrompting setting changes what happens when a tool call would normally stop and wait for your permission decision: Claude Code denies the call outright and lets the turn continue, instead of showing a prompt. It applies in terminal sessions, subagents and teammates.',
-    meaning:
-      "This is for unattended or semi-unattended runs -- a scripted session, a background subagent -- where no one is actually there to answer a prompt, and you'd rather Claude route around a blocked action than hang waiting on an answer that will never come. It's off by default, and turning it on is a real tradeoff: some actions you'd normally approve by hand now get silently refused instead.",
-    href: '/advanced-topics/best-practices',
-    hrefLabel: 'Configuring permissions',
-  },
-  {
-    title: 'Claude Code no longer auto-installs the IDE extension from inside the IDE terminal',
-    category: 'workflow',
-    what: "Starting Claude Code from a terminal inside VS Code or another supported editor used to install or update that editor's Claude Code extension on your behalf. It no longer does -- manage the extension yourself from the editor's extensions view, or run /ide from a terminal outside the editor.",
-    meaning:
-      "If you prefer the terminal workflow and never wanted the extension added, nothing will quietly install it anymore. If you do want the editor integration -- inline diffs, the sidebar panel -- you now add or update it the normal way through the Extensions panel, rather than it happening automatically the first time you ran claude inside an integrated terminal.",
-    href: '/start-here/platforms',
-    hrefLabel: 'Choosing where to run Claude Code',
-  },
-  {
-    title: 'Claude Code now checks before a tool call can send your account email to the network',
-    category: 'safety',
-    what: "A new check asks for your approval before a web or shell tool call is allowed to send your account's email address out over the network -- for example, a script that would tuck it into a header, URL, or request body.",
-    meaning:
-      "This closes a quiet way a page or API could end up with your email without you noticing: a tool that wants to use it now has to ask first, the same way Claude Code already asks before running a risky command. You'll only see this as a one-off prompt the first time something actually tries it -- there's no setting to turn on.",
-  },
-  {
-    title: 'Fast mode for Opus 4.8 is being retired',
-    category: 'models',
-    what: 'Fast mode for Opus 4.8 is deprecated as of October 30, 2026 and will be removed on November 30, 2026. After that date, a fast-mode request on Opus 4.8 returns an error instead of quietly falling back to standard Opus 4.8.',
-    meaning:
-      "If you've leaned on Opus 4.8 fast mode for the speed, move to Opus 5.5 before the end of November -- it's the model that keeps that speedup. Switching now beats discovering the hard error after removal day.",
-  },
 ]
 
 export default function WhatsNewPage() {
@@ -218,8 +222,8 @@ export default function WhatsNewPage() {
           </p>
 
           <p className="mt-4 text-sm text-ink-600 dark:text-ink-300">
-            Covering releases through <strong>2.1.330</strong> · last reviewed{' '}
-            <time dateTime="2026-11-23">23 November 2026</time> ·{' '}
+            Covering releases through <strong>2.1.332</strong> · last reviewed{' '}
+            <time dateTime="2026-11-30">30 November 2026</time> ·{' '}
             <a
               href="https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
               target="_blank"
