@@ -68,6 +68,56 @@ const CATEGORY_STYLE: Record<Change['category'], string> = {
 
 const CHANGES: Change[] = [
   {
+    title: '/plugin install now takes a git address directly',
+    category: 'extend',
+    what: "Typing or pasting a `git@` address, an `https://` URL, or a plain `owner/repo` shorthand into `/plugin install` in the terminal now installs that plugin directly and makes it available right away.",
+    meaning:
+      "Before this, installing a plugin from outside the official marketplace meant adding its repository as a marketplace first, then picking the plugin from a list. If someone hands you a plugin's repo address, you can now skip straight to installing it.",
+    href: '/advanced-topics/plugins-and-hooks',
+    hrefLabel: 'Plugins and hooks',
+  },
+  {
+    title: 'Auto mode now checks more Bash and PowerShell commands',
+    category: 'safety',
+    what: "Auto mode -- Claude Code's lighter-touch permission mode -- now reviews a wider range of Bash and PowerShell commands before running them, rather than letting as many through without a check.",
+    meaning:
+      "If you run sessions in auto mode, expect it to stop and verify slightly more commands than before. There's no setting to adjust -- it's a quiet tightening of what auto mode treats as safe to run unchecked.",
+    href: '/advanced-topics/best-practices',
+    hrefLabel: 'Configuring permissions',
+  },
+  {
+    title: 'claude mcp add --web connects a remote MCP server from the terminal',
+    category: 'extend',
+    what: "On paid plans, `claude mcp add --web` adds a remote MCP server as a claude.ai connector without leaving the terminal -- previously this meant switching to claude.ai's connector settings in a browser.",
+    meaning:
+      "If you regularly wire up hosted MCP servers, this removes a browser round-trip. It only covers remote (\"web\") MCP servers; local servers you run yourself still go through the usual `claude mcp add`.",
+    href: '/mcp/mcp-fundamentals',
+    hrefLabel: 'MCP fundamentals',
+  },
+  {
+    title: 'Computer use approvals now expire automatically',
+    category: 'safety',
+    what: "An approval that lets Claude control your computer now lapses after 2 hours of no computer-use activity (30 minutes for clipboard and system-shortcut access), and always within 24 hours regardless. Turning computer use on through /mcp on macOS also now shows a confirmation dialog with its warnings first, unless it was already on.",
+    meaning:
+      "If you approved computer use once and assumed that was permanent, it isn't -- you'll be asked again after a break or a day at the latest. Nothing to configure; this tightens the default on its own.",
+    href: '/app-builder/computer-use-and-dispatch',
+    hrefLabel: 'Computer use and dispatch',
+  },
+  {
+    title: "Auto-compact's default target shrinks on 1M-token models",
+    category: 'config',
+    what: "On most current models with a 1M-token context window, Claude Code's automatic compaction now aims for roughly 400K tokens by default, instead of letting the conversation fill the whole window, in the terminal, `-p` runs, and the SDK. It's rolling out gradually, but already applies if you use a third-party provider or have telemetry turned off.",
+    meaning:
+      "If you were relying on the full 1M-token window before compaction kicked in, conversations may now compact sooner than you're used to. The new Auto-compact window row in /config shows and lets you change the target; /autocompact does the same from the command line.",
+  },
+  {
+    title: '/code-review can now follow a REVIEW.md file in your repo',
+    category: 'workflow',
+    what: "/code-review now reads a REVIEW.md file checked into your repository -- the one at the root of your default branch, and any in a folder above the files you changed -- and applies those rules automatically during a local review.",
+    meaning:
+      "If your team keeps written review conventions, put them in a REVIEW.md once and /code-review picks them up on its own, no extra instructions needed each time. It only changes behavior once such a file exists in your repo.",
+  },
+  {
     title: 'MCP servers can now ship their own skills (beta)',
     category: 'extend',
     what: "MCP servers can now bundle skills that Claude Code pulls in automatically, in beta, alongside the ones you install yourself. They show up in the `/` menu labeled `server:skill` so you can tell where each one came from -- skills you added locally keep their plain names.",
@@ -135,52 +185,6 @@ const CHANGES: Change[] = [
     href: '/advanced-topics/best-practices',
     hrefLabel: 'Configuring permissions',
   },
-  {
-    title: 'Shell start-up files can now run before you approve the command',
-    category: 'safety',
-    what: "To shave time off your first Bash command, Claude Code may now start running your shell's start-up files -- .bashrc, .zshrc, and the like -- before you've actually approved the command, and they keep running even if you end up declining it.",
-    meaning:
-      "If those files have side effects you don't want firing on a command you haven't approved yet, set CLAUDE_CODE_DISABLE_SHELL_HEAD_START=1 to turn this off. Otherwise you'll just notice your first command each session responding faster.",
-  },
-  {
-    title: 'Sandboxed Bash commands now ask for permission by default',
-    category: 'safety',
-    what: "Bash commands that ran inside Claude Code's command sandbox used to execute without a prompt, since the sandbox itself was treated as the safety boundary. They now go through the normal permission flow like any other command.",
-    meaning:
-      "If you turned on sandboxing specifically to get hands-off, no-prompt execution, that stops working after this update -- set sandbox.autoAllowBashIfSandboxed: true to keep the old behavior. If you wanted the sandbox as a second layer behind real permission prompts, there's nothing to change.",
-    href: '/advanced-topics/best-practices',
-    hrefLabel: 'Configuring permissions',
-  },
-  {
-    title: "Scheduled tasks and /loop now ask before running a skill with its own hooks",
-    category: 'safety',
-    what: 'A scheduled task or /loop run used to execute a skill that declares allowed-tools or hooks without pausing to ask. It now stops to ask first, the same way an interactive session would.',
-    meaning:
-      "If any of your unattended /loop runs or scheduled tasks invoke a skill like that, they'll now stall waiting for an answer nobody is there to give. Add Skill(name) to permissions.allow for that skill so the run keeps going unattended.",
-    href: '/advanced-topics/productivity-features',
-    hrefLabel: 'Scheduling tasks with /loop',
-  },
-  {
-    title: 'Code Mode lets Claude write JavaScript to call its tools',
-    category: 'extend',
-    what: "Code Mode is a new experimental, opt-in mode where Claude calls its tools by writing and running a JavaScript script, instead of making one tool call at a time. It's off by default and switched on per organization.",
-    meaning:
-      "This targets complex, multi-step tool use -- chaining several tool calls together in one script rather than a back-and-forth sequence of individual calls. Nothing changes for you unless you or your organization turns it on.",
-  },
-  {
-    title: 'Fable 5.2 is now the default Fable model',
-    category: 'models',
-    what: 'Claude Fable 5.2 (claude-fable-5-2) ships with a 1M-token context window and new per-token pricing, and existing Fable 5.1 picks move onto it automatically -- right away on Pro and Max, and on Team or Enterprise plans once the organization allows it.',
-    meaning:
-      "If you use Fable, you don't need to do anything -- you're carried onto the newer model and its larger context window. If you specifically relied on Fable 5.1's behavior, run /model claude-fable-5-1 to switch back.",
-  },
-  {
-    title: 'MCP tool calls that run as tasks now move to the background automatically',
-    category: 'workflow',
-    what: "When an MCP server marks a tool call as a task -- its way of flagging a long-running job -- Claude Code in the terminal now moves it to the background right away and tells Claude the result once it finishes, instead of the turn sitting frozen on that one call. CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND brings back the old wait-in-place behavior if you need it.",
-    meaning:
-      "If you connect MCP servers that kick off slow jobs -- a long query, a build, a deploy -- Claude Code no longer stalls on that single call, and you can keep giving it instructions while the job runs. You don't need to change anything to get this; it only kicks in for servers that actually declare tasks, and the environment variable exists for scripts that depended on the old blocking behavior.",
-  },
 ]
 
 export default function WhatsNewPage() {
@@ -222,8 +226,8 @@ export default function WhatsNewPage() {
           </p>
 
           <p className="mt-4 text-sm text-ink-600 dark:text-ink-300">
-            Covering releases through <strong>2.1.332</strong> · last reviewed{' '}
-            <time dateTime="2026-11-30">30 November 2026</time> ·{' '}
+            Covering releases through <strong>2.1.337</strong> · last reviewed{' '}
+            <time dateTime="2026-12-07">7 December 2026</time> ·{' '}
             <a
               href="https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
               target="_blank"
